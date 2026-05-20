@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absen Siswa SMP Negeri 52</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            border-top: 5px solid #0056b3;
+        }
+        h2 { color: #0056b3; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #e07b00; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Absen SMP Negeri 52</h2>
+    <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+    </div>
+    <div class="form-group">
+        <label>Kelas</label>
+        <input type="text" id="kelas" placeholder="Contoh: 8A">
+    </div>
+    <button onclick="kirimAbsen()">Kirim Absen</button>
+</div>
+
+<script>
+    function kirimAbsen() {
+        // GANTI NOMOR DI BAWAH INI (Gunakan format internasional tanpa +)
+        const nomorHP = "+62812-3430-1853"
+        
+        const nama = document.getElementById('nama').value;
+        const kelas = document.getElementById('kelas').value;
+
+        if (nama === "" || kelas === "") {
+            alert("Mohon isi semua data!");
+            return;
+        }
+
+        const pesan = `Halo, saya ${nama} dari kelas ${kelas} melakukan absen hari ini.`;
+        const url = `https://wa.me/${nomorHP}?text=${encodeURIComponent(pesan)}`;
+
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
